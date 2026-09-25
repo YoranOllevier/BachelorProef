@@ -1,18 +1,34 @@
-import { useState } from 'react';
+import useSWRMutation from 'swr/mutation';
 import ImgButton from '../../General/ImgButton/ImgButton';
+import { useParams } from 'react-router';
+import { put } from '../../../api';
 
-const Mail = ({ from, to, subject, body, sentOn, read, starred, labels = [] }) => {
-
-  const [isStarred, setIsStarred] = useState(starred);
-  const [isImportant, setIsImportant] = useState(labels.some((l) => l.name == 'important'));
+const Mail = ({ from, to, subject, body, sentOn, isStarred, labels = [], mutate }) => {
+  const { id } = useParams();
 
   const formatMailDate = (date) => {
     const mailDate = new Date(date);
+    return mailDate.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  };
 
-    return mailDate.toLocaleString([], {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    });
+  const { trigger: updateMail, isMutating } = useSWRMutation(`/mails/${id}/self`, put);
+
+  const toggleStar = async (e) => {
+    e.stopPropagation();
+    await updateMail({ isStarred: !isStarred });
+    await mutate();
+  };
+
+  const isImportant = labels.some((l) => l.name === 'important');
+  const toggleImportant = async (e) => {
+    e.stopPropagation();
+    var _labels = labels.map((l) => l.name);
+
+    if (isImportant)
+      await updateMail({ labels: _labels.filter((l) => l !== 'important') });
+    else
+      await updateMail({ labels: ['important', ..._labels] });
+    await mutate();
   };
 
   return (
@@ -22,8 +38,9 @@ const Mail = ({ from, to, subject, body, sentOn, read, starred, labels = [] }) =
         <ImgButton
           svg={`/important${isImportant ? '-selected' : ''}.png`}
           alt={isImportant ? 'Mark Important' : 'Unmark Important'}
-          onClick={() => setIsImportant(!isImportant)}
-          className='important' />
+          onClick={toggleImportant}
+          className='important'
+          disabled={isMutating} />
       </div>
       <div className='mail-info'>
         <div className='sender-row'>
@@ -36,7 +53,8 @@ const Mail = ({ from, to, subject, body, sentOn, read, starred, labels = [] }) =
             <ImgButton
               svg={`/star${isStarred ? '-selected' : ''}.png`}
               alt={isStarred ? 'Starred' : 'Not Starred'}
-              onClick={() => setIsStarred(!isStarred)} />
+              onClick={toggleStar}
+              disabled={isMutating} />
             <ImgButton
               svg={'/reply.png'}
               alt={'Reply'}

@@ -1,26 +1,64 @@
 import MailList from '../../components/MailList/MailList';
-import { getAll } from '../../api';
 import AsyncData from '../../components/General/AsyncData/AsyncData';
+import { getAll } from '../../api';
 import useSWR from 'swr';
+import { useFilter } from '../../contexts/FilterContext';
 
 const Mailbox = () => {
+  const { filter } = useFilter();
 
-  var filters = window.location.hash.split('#').filter(Boolean);
   var url = 'inbox';
-  for (let filter of filters) {
-    switch (filter) {
-      case 'inbox': url = 'inbox'; break;
-      case 'all': url = 'all'; break;
-      case 'sent': url = 'sent'; break;
-      case 'drafts': url = 'drafts'; break;
-    }
+  var filters = {};
+
+  switch (filter) {
+    case 'inbox':
+      url = 'inbox';
+      filters = { IsDeleted: false, Exclude: ['spam'] };
+      break;
+    case 'all':
+      url = 'all';
+      filters = { IsDeleted: false, Exclude: ['spam'] };
+      break;
+    case 'sent':
+      url = 'outbox';
+      filters = { IsDeleted: false };
+      break;
+    case 'starred':
+      url = 'all';
+      filters = { IsDeleted: false, IsStarred: true, Exclude: ['spam'] };
+      break;
+    case 'snoozed':
+      url = 'all';
+      filters = { IsDeleted: false, Include: ['snoozed'], Exclude: ['spam'] };
+      break;
+    case 'important':
+      filters = { IsDeleted: false, Include: ['Important'], Exclude: ['spam'] };
+      break;
+    case 'drafts':
+      url = 'outbox';
+      filters = { IsDeleted: false, IsSent: false };
+      break;
+    case 'scheduled':
+      url = 'outbox';
+      filters = { IsDeleted: false, IsSent: false };
+      break;
+    case 'trash':
+      url = 'all';
+      filters = { IsDeleted: true, Exclude: ['spam'] };
+      break;
+    case 'spam':
+      url = 'all';
+      filters = { Include: ['spam'] };
+      break;
   }
 
-  const { data = [], error, isLoading } = useSWR(`mails/${url}/self`, getAll);
+  const { data = {}, error, isLoading, mutate } = useSWR([url, filters],
+    ([url, filters]) => getAll(`mails/${url}`, filters),
+  );
 
   return (
     <AsyncData loading={isLoading} error={error} >
-      <MailList mails={data.mails} />
+      <MailList mails={data.mails} mutate={mutate} />
     </AsyncData>
   );
 };

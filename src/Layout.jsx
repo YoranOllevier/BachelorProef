@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 const Layout = () => {
   const [isOpen, setIsOpen] = useState(false);
+
   const toggleIsOpen = () => {
     setIsOpen(!isOpen);
   };

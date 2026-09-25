@@ -10,6 +10,7 @@ import ProtectedRoute from './contexts/ProtectedRoute.jsx';
 import Login from './pages/Login/Login.jsx';
 import Mailbox from './pages/Mailbox/Mailbox.jsx';
 import MailDetailed from './pages/MailDetailed/MailDetailed.jsx';
+import { FilterProvider } from './contexts/FilterContext.jsx';
 
 const router = createBrowserRouter([
   {
@@ -35,7 +36,9 @@ const router = createBrowserRouter([
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <RouterProvider router={router} />
+      <FilterProvider>
+        <RouterProvider router={router} />
+      </FilterProvider>
     </AuthProvider>
   </StrictMode>,
 );

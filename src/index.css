@@ -794,6 +794,20 @@ input {
   flex-direction: row;
 }
 
+.mail-navbar .button{
+  height: 40px;
+  width: 80px;
+  color: var(--text-secondary);
+  background-color: transparent;
+  border: none;
+  border-radius: 4px;
+}
+
+.mail-navbar .button:hover{
+  background-color: var(--hover-color);
+}
+
+
 .mail-navbar .imgbutton img{
   height: 20px;
   width: 20px;

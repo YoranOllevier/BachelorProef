@@ -10,13 +10,12 @@ import Navbar from '../../components/Mail/Navbar/Navbar';
 const MailDetailed = () => {
 
   const { id } = useParams();
-  const { data = {}, error, isLoading } = useSWR(`mails/${id}/self`, getAll);
-
+  const { data = {}, error, isLoading, mutate } = useSWR(`mails/${id}/self`, getAll);
   return (
     <AsyncData loading={isLoading} error={error} >
       <div className='mail-detailed'>
-        <Navbar />
-        <Mail {...data} />
+        <Navbar mutate={mutate} {...data} />
+        <Mail mutate={mutate} {...data} />
         <Footer />
       </div>
     </AsyncData>

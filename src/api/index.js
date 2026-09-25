@@ -5,9 +5,8 @@ export const axios = axiosRoot.create({
   withCredentials: true,
 });
 
-export async function getAll(url) {
-  const { data } = await axios.get(url);
-
+export async function getAll(url, args) {
+  const { data } = await axios.get(url, {params : args, paramsSerializer: { indexes: null}});
   return data.value;
 }
 
