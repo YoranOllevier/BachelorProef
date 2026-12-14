@@ -11,6 +11,8 @@ import Login from './pages/Login/Login.jsx';
 import Mailbox from './pages/Mailbox/Mailbox.jsx';
 import MailDetailed from './pages/MailDetailed/MailDetailed.jsx';
 import { FilterProvider } from './contexts/FilterContext.jsx';
+import Preview from './pages/Preview/preview.jsx';
+import Review from './pages/Review/Review.jsx';
 
 const router = createBrowserRouter([
   {
@@ -18,6 +20,8 @@ const router = createBrowserRouter([
     children: [
       { path: '/login', Component: Login },
       { path: '*', Component: NotFound },
+      { path: '/preview', Component: Preview },
+      { path: '/review', Component: Review },
     ],
   },
   {

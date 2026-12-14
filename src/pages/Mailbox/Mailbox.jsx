@@ -3,8 +3,10 @@ import AsyncData from '../../components/General/AsyncData/AsyncData';
 import { getAll } from '../../api';
 import useSWR from 'swr';
 import { useFilter } from '../../contexts/FilterContext';
+import { useParams } from 'react-router';
 
 const Mailbox = () => {
+  const { scenario = 1 } = useParams();
   const { filter } = useFilter();
 
   var url = 'inbox';
@@ -53,7 +55,7 @@ const Mailbox = () => {
   }
 
   const { data = {}, error, isLoading, mutate } = useSWR([url, filters],
-    ([url, filters]) => getAll(`mails/${url}`, filters),
+    ([url, filters]) => getAll(`scenario/${scenario}/mails/${url}`, filters),
   );
 
   return (
