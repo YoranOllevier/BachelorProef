@@ -3,10 +3,9 @@ import AsyncData from '../../components/General/AsyncData/AsyncData';
 import { getAll } from '../../api';
 import useSWR from 'swr';
 import { useFilter } from '../../contexts/FilterContext';
-import { useParams } from 'react-router';
 
 const Mailbox = () => {
-  const { scenario = 1 } = useParams();
+  const scenario = sessionStorage.getItem('scenarioId');
   const { filter } = useFilter();
 
   var url = 'inbox';

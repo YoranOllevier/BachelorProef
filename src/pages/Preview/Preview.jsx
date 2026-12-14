@@ -7,12 +7,12 @@ const Preview = () => {
   const { scenario = 1 } = useParams();
   const { data = {}, error, isLoading } = useSWR(`scenarios/${scenario}`, getAll);
 
-  return (
+  return (<div className='preview'>
     <AsyncData loading={isLoading} error={error} >
-      {data.title}
+      <h2>{data.title}</h2>
       {data.description}
     </AsyncData>
-
+  </div>
   );
 };
 

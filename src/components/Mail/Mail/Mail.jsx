@@ -3,7 +3,7 @@ import ImgButton from '../../General/ImgButton/ImgButton';
 import { useParams } from 'react-router';
 import { put } from '../../../api';
 
-const Mail = ({ from, to, subject, body, sentOn, isStarred, labels = [], mutate }) => {
+const Mail = ({ from, to, subject, body, sentOn, isPhishing, isStarred, labels = [], mutate }) => {
   const { id } = useParams();
 
   const formatMailDate = (date) => {
@@ -16,6 +16,13 @@ const Mail = ({ from, to, subject, body, sentOn, isStarred, labels = [], mutate 
   const toggleStar = async (e) => {
     e.stopPropagation();
     await updateMail({ isStarred: !isStarred });
+    await mutate();
+  };
+
+  const togglePhishing = async (e) => {
+    e.stopPropagation();
+    var _labels = labels.map((l) => l.name);
+    await updateMail({ labels: ['spam', ..._labels], isPhishing: !isPhishing });
     await mutate();
   };
 
@@ -59,6 +66,11 @@ const Mail = ({ from, to, subject, body, sentOn, isStarred, labels = [], mutate 
               svg={'/reply.png'}
               alt={'Reply'}
               onClick={() => { }} />
+            <ImgButton
+              svg={isPhishing ? '/undo.png' : '/phishing.png'}
+              alt={isPhishing ? 'Not Phishing' : 'Phishing'}
+              onClick={togglePhishing}
+              disabled={isMutating} />
           </div>
         </div>
         <div className='recipients'>{to.map((a) => <div>{a.name}</div>)}</div>

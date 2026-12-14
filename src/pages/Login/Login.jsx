@@ -8,7 +8,7 @@ const Login = () => {
   const location = useLocation();
 
   // Get the intended destination from location state, or default to home
-  const from = location.state?.from?.pathname || '/';
+  const from = location.state?.from?.pathname || '/preview';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
